@@ -1,0 +1,313 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Nonexistence of (2,5)-sets in PG(3,9)}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\F}{\mathbb F_9}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{lemma}{Lemma}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Two-intersection sets in $\PG(3,9)$}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.25em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries Nonexistence of $(2,5)$-sets in $\PG(3,9)$}\par
+\vspace{4pt}
+{\small A computer-assisted proof}
+\end{center}
+\noindent
+We consider intersections with \emph{lines}. The case $(2,5)$ in $\PG(3,9)$
+was singled out by Gavrilyuk and Matkin~\cite[p.~14]{GM}. The key is to choose
+a point of projection according to the size of the putative set. The quotient
+then contains a 26-point $(2,5)$-set in both cases. At most eight planes through
+the chosen point suffice for a contradiction.
+
+\begin{theorem}
+There is no point set in $\PG(3,9)$ meeting every line in two or five points.
+Consequently, up to taking complements, the only point sets with exactly two
+line intersection numbers in $\PG(3,9)$ are a single point and a plane.
+\end{theorem}
+
+\section{The parameters and the choice of centre}
+Let $S$ have line intersection numbers $a<b$. Write $m=|S|$,
+$r$ for the number of lines through a point and $N$ for the number of lines.
+Summing $(|S\cap L|-a)(|S\cap L|-b)$ over the lines gives
+\begin{equation}\label{eq:count}
+ m^2-\bigl(1+(a+b-1)r\bigr)m+abN=0.
+\end{equation}
+Here $(r,N)=(91,7462)$ in space and $(10,91)$ in a plane. The equation
+also holds if a section attains only one of the two numbers.
+
+Take complements if needed so that $a+b\le 10$. Choose a plane containing
+a point of $S$ and one of its complement. In this plane the sums of the ten
+intersection sizes through these points differ by nine. Both sums are
+congruent to $10a$ modulo $b-a$, so $(b-a)\mid9$.
+Substituting $b-a\in\{1,3,9\}$ and $0\le a\le(10-(b-a))/2$ into
+\eqref{eq:count} in space leaves just the following positive integral roots.
+\[
+\begin{array}{c|cccc}
+ (a,b)&(0,1)&(0,3)&(0,9)&(2,5)\\ \hline
+ m&1&183&729&260,287
+\end{array}
+\]
+In the $(0,3)$ case every plane contains 0 or 21 points by \eqref{eq:count}.
+The ten planes on a disjoint line would partition $S$, whereas $21\nmid183$.
+In the $(0,9)$ case the complement has 91 points and contains the join of
+any two of them, so it is a plane.
+
+For $(a,b)=(2,5)$, equation~\eqref{eq:count} gives plane sizes 26 and 35.
+Fix a point $O$. The lines through $O$, called rays below, form the points
+of a quotient plane $\PG(2,9)$. For a line $\ell$ of the quotient let
+$\pi_\ell$ be the corresponding plane on $O$. Choose $O$ and mark a set $D$
+of rays as follows, writing $k=|D\cap\ell|$.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$m$ & Choice of $O$ & Rays in $D$ & $|S|$ by rays & $|S\cap\pi_\ell|$ \\
+\midrule
+260 & $O\notin S$ & 5-secants & $182+3|D|$ & $20+3k$ \\
+287 & $O\in S$ & 2-secants & $365-3|D|$ & $41-3k$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $|D|=26$ and $k\in\{2,5\}$ in both cases. We use only the planes
+of size 26. They correspond to the 2-secants of $D$ when $m=260$ and
+the 5-secants of $D$ when $m=287$.
+
+The point of passing to $D$ is that it fixes the number of selected points
+on \emph{every} ray as well as the sizes of all plane sections through $O$.
+We need only decide whether a few of the prescribed 26-point sections can
+agree on their common rays.
+
+\newpage
+\section{All 26-point plane sections with a distinguished point}
+We give a short enumeration to make the proof independent of the planar
+classification of Penttila and Royle~\cite{PR}. Write $F=\F$ and encode
+$a+b\iota$ by $a+3b$, where $a,b\in\{0,1,2\}$ and $\iota^2=-1$. All
+coordinate calculations use field operations. In a plane let
+$O=[1:0:0]$. Index its ten rays by
+\[
+ Q_x=(1,x)\quad(x\in F),\qquad Q_\infty=(0,1).
+\]
+A row $(X_j)_{j\in F\cup\{\infty\}}$ records the selected points off $O$
+on each ray, so that $t\in X_j$ means $[t:Q_j]$ is selected.
+
+If $O$ is selected, five rays have one further point and five have four.
+If $O$ is outside, two rays have five points and eight have two.
+On the projective line the five-subsets have two orbits under
+$\mathrm{PGL}(2,9)$, represented by $U=\{0,1,2,3,4\}$ and $V=\{0,1,2,3,7\}$.
+The checker applies all 720 projectivities, obtaining disjoint orbits
+of sizes 180 and 72. The pair $E=\{0,1\}$ has orbit size 45.
+
+Write $M_j=\sum_{t\in X_j}t$. The cardinalities of the $X_j$ have a common
+nonzero residue modulo three. The shear $[t:w]\mapsto[t+f(w):w]$ for a
+linear form $f$ changes $M_j$ by $|X_j|f(Q_j)$. Hence there is a unique
+shear giving $M_0=M_1=0$, since $Q_0,Q_1$ are independent.
+
+\begin{lemma}
+For a normalized row there are $c,d\in F$ such that, with $b=-c-d$,
+\[
+ M_x=bx+cx^3+dx^6\quad(x\in F),\qquad M_\infty=b.
+\]
+\end{lemma}
+\begin{proof}
+The 81 lines avoiding $O$ have equations $t=us+vr$ in coordinates
+$[t:s:r]$. Writing $Q_j=(s_j,r_j)$, we have for all $u,v\in F$
+\[
+ \sum_j\sum_{t\in X_j}\bigl(1-(us_j+vr_j-t)^8\bigr)=2
+ \quad\text{in }F.
+\]
+This is a polynomial identity since each variable has degree at most eight.
+Taking the homogeneous part of degree seven and dividing by 8 gives
+$\sum_j M_j(us_j+vr_j)^7=0$. Equating coefficients yields
+\[
+ \sum_{x\in F} M_x x^h+\mathbf1_{h=7}M_\infty=0
+ \qquad (h=0,1,3,4,6,7).
+\]
+Interpolate $M_x=\sum_{i=0}^8 a_i x^i$. For $0\le i\le15$, the power sum
+over $F$ vanishes except at $i=8$, when it is $-1$. Thus
+$a_8=a_7=a_5=a_4=a_2=0$ and $a_1=M_\infty$. The two normalizations
+give the assertion.
+\end{proof}
+
+For each of the 81 pairs $(c,d)$, list the subsets of the specified
+sizes and sums. Translation shows that a prescribed sum gives respectively
+$1,4,14,14$ choices for sizes $1,2,4,5$.
+Split the rays into the even and odd indices, using 9 for
+$\infty$. For each half record the 81 intersection counts on the lines
+avoiding $O$. Pair two halves if the counts add to 2 modulo three in each
+coordinate, then check directly that every sum is 2 or 5. This gives
+the complete lists below, before factoring out scalar multiplication.
+\begin{center}
+\begin{tabular}{@{}ccccr@{}}
+\toprule
+List & $O$ selected & $|X_j|$ on the indicated subset & Elsewhere & Rows\\
+\midrule
+$U$ & yes & 1 & 4 & 140\\
+$V$ & yes & 1 & 4 & 122\\
+$E$ & no & 5 & 2 & 1\,888\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section{Direction sets and compatibility}
+Index the points of the quotient plane by representatives $P_i$ in the
+following order, using the integer encodings of the field elements.
+\[
+ P_{9x+y}=(1,x,y),\qquad P_{81+x}=(0,1,x),\qquad P_{90}=(0,0,1)
+ \quad(0\le x,y\le8).
+\]
+The same convention indexes lines $\ell_h=\{i:P_h\cdot P_i=0\}$.
+The following three sets suffice for $D$.
+\begin{center}
+\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+ & Point indices\\
+\midrule
+$A$ & $0,3,4,6,8,16,17,22,23,28,35,37,38,47,49,56,58,64,71,73,74,81,82,83,84,85$\\
+$B$ & $0,1,2,5,7,14,16,19,21,28,34,37,38,39,41,43,47,48,58,62,65,66,77,78,81,82$\\
+$C$ & $0,1,4,5,6,12,15,21,26,34,35,37,38,48,51,57,62,64,71,73,78,81,82,86,87,89$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Verification of coverage.}
+Any 26-point $(2,5)$-set in a plane can be put in list $U$ or $V$ by
+choosing a member as its distinguished point, changing the ray coordinates
+and applying the shear. To check the table, take each displayed set $T$ in
+turn and choose $p\in T$. Let $q,r$ be the other selected points on two
+distinct 2-secants through $p$, in either order. For $\lambda,\mu\in F^*$
+pull $T$ back by the projectivity
+\[
+ [t:s:z]\longmapsto
+ [tP_p+(s-z)\lambda P_q+z\mu P_r].
+\]
+The three columns are independent and the singletons on rays 0 and 1 have
+coordinate zero. Keep the rows whose singleton indices are $U$ or $V$.
+After removal of duplicates the three sets give respectively $46,152,64$
+rows. The checker verifies that these sets of rows are disjoint and their
+union equals the two computed lists. This proves coverage. A change of
+coordinates in the quotient lifts to a projectivity fixing $O$ in space.
+
+\paragraph{Comparing two planes.}
+Use coordinates $[t:w]$ in space, with $w\in F^3$ and $O=[1:0:0:0]$.
+For each quotient direction $i$ let $Y_i=\{t:[t:P_i]\in S\}$. For each
+chosen line $\ell$ take a basis $u,v$ of its vector space and write
+\[
+ s_j u+r_j v=c_j P_{g_j},\qquad Q_j=(s_j,r_j),\qquad c_j\in F^* .
+\]
+Choose the basis so the indices $j$ with $g_j\in D$ are $E$ when $m=260$,
+and $U$ or $V$ when $m=287$. The orbit check ensures this is possible.
+All sections on this plane are obtained from the corresponding normalized
+list by allowing the two shifts $\alpha,\beta\in F$. In common coordinates
+their entries are
+\begin{equation}\label{eq:transport}
+ Y_{g_j}=c_j^{-1}\bigl(X_j+\alpha s_j+\beta r_j\bigr).
+\end{equation}
+In particular the two entries on the common ray of any two planes must
+agree \emph{as subsets of $F$}.
+
+\paragraph{One simultaneous normalization.}
+In space we may replace $t$ by $a t+f(w)$ with $a\ne0$ and $f$ linear.
+Use the shear to set the first moments to zero on rays 0 and 1 of the first
+plane and on one ray of the second plane outside the first. Their three
+directions are independent. Thus the first plane needs no shift, the second
+has nine shifts, and all later planes retain all 81 shifts. Scalar
+multiplication still preserves these three zero moments, so one may keep
+a single row per scalar orbit on the first plane. Each normalization is
+induced by a projectivity of the whole space fixing all rays setwise.
+
+\newpage
+\section{Six finite checks}
+For each row of the next table use the indicated lines in the quotient,
+in the order given. Their indices refer to the normals $P_h$. Direct
+incidence checks give $|D\cap\ell_h|=2$ in the first three rows and 5 in
+the last three. Thus all these planes must have 26 selected points.
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+$m$ & $D$ & Line indices in order\\
+\midrule
+260 & $A$ & $63,14,58,36,68,34,52,3$\\
+260 & $B$ & $53,44,57,77,69,39,51$\\
+260 & $C$ & $31,37,69,60,28,67,41$\\
+\addlinespace
+287 & $A$ & $24,16,57,87,7,33,30$\\
+287 & $B$ & $81,33,32,3,8,38$\\
+287 & $C$ & $64,6,25,24,80$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For plane $i$, group its sections from \eqref{eq:transport} by their
+ordered tuple of subsets on the intersections with planes $1,\ldots,i-1$.
+Start with the empty choice. For each compatible choice on the preceding
+planes, read off the tuple they prescribe and extend by every section in
+the matching group. By induction this retains exactly the compatible
+choices on the first $i$ planes, subject to the simultaneous normalization.
+If three planes share a ray, all comparisons still use the same $Y$ on it.
+
+The entries below count such choices after each successive plane. Distinct
+sections are counted separately even when they agree on all shared rays.
+A dash means the list of planes has ended.
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}ccrrrrrrrr@{}}
+\toprule
+$m$ & $D$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+260 & $A$ & 248 & 33\,460 & 1\,130\,888 & 1\,080\,883 & 29\,543 & 263 & 8 & \textbf{0}\\
+260 & $B$ & 248 & 33\,460 & 375\,664 & 1\,232\,685 & 32\,647 & 269 & \textbf{0} & --\\
+260 & $C$ & 248 & 33\,460 & 1\,132\,616 & 367\,819 & 33\,877 & 274 & \textbf{0} & --\\
+\addlinespace
+287 & $A$ & 16 & 154 & 1\,567 & 179 & 4 & 2 & \textbf{0} & --\\
+287 & $B$ & 16 & 154 & 129 & 41 & 5 & \textbf{0} & -- & --\\
+287 & $C$ & 18 & 165 & 1\,660 & 159 & \textbf{0} & -- & -- & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every global set would induce a compatible choice in one row. All six
+rows end in zero, proving the theorem. \hfill$\square$
+
+\paragraph{Consequence.}
+The $(2,5)$ case is also impossible in $\PG(n,9)$ for $n>3$, by restriction
+to a 3-space. In $\PG(3,9)$ the 5-secants would form a Cameron--Liebler
+line class with parameter $32$ or $41$~\cite{GM}. The exclusion here applies
+specifically to classes arising from such a point set.
+
+\paragraph{Reproduction.}
+Run \texttt{python3 pg39\_verify.py} with Python 3.9 or later and assertions
+enabled. The program uses only the standard library and builds all lists
+from scratch. The optional C++17 program \texttt{pg39\_crosscheck.cpp}
+takes $A,B,C$ as given, generates the plane sections by projectivities
+with a different choice of bases, and reproduces every entry of the last
+table. Only the Python program is needed for the proof.
+
+\begin{thebibliography}{2}
+\small
+\bibitem{GM}
+A.~L. Gavrilyuk and I. Matkin,
+\emph{Cameron--Liebler line classes in $\mathrm{PG}(3,5)$},
+\href{https://arxiv.org/abs/1803.10442}{arXiv:1803.10442} (2018).
+\bibitem{PR}
+T. Penttila and G.~F. Royle,
+\emph{Sets of type $(m,n)$ in the affine and projective planes of order nine},
+\href{https://doi.org/10.1007/BF01388477}{Designs, Codes and Cryptography
+\textbf{6} (1995), 229--245}.
+\end{thebibliography}
+\end{document}
